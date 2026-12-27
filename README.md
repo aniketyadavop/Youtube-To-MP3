@@ -19,7 +19,14 @@ A lightweight, cross-platform command-line tool written in C++ that downloads Yo
 ## 📋 Prerequisites
 
 ### Windows (Pre-bundled)
-If you are using the Windows repository bundle, the required binaries (`yt-dlp.exe`, `ffmpeg.exe`, `ffprobe.exe`) are already included in the root folder.
+If you are using the Windows repository bundle, the required binaries (`yt-dlp.exe`, `ffmpeg.exe`, `ffprobe.exe`) are already included in the root folder. 
+
+Before running the program (or if you hit an `HTTP 403` error), run these commands in your terminal to update `yt-dlp` and clear its cache:
+
+```powershell
+.\yt-dlp.exe -U
+.\yt-dlp.exe --rm-cache-dir
+
 
 ### Linux & macOS
 Make sure you have `yt-dlp` and `ffmpeg` installed and accessible in your system `PATH`:
@@ -30,7 +37,7 @@ Make sure you have `yt-dlp` and `ffmpeg` installed and accessible in your system
 sudo apt update && sudo apt install ffmpeg -y    # Debian / Ubuntu
 # sudo pacman -S ffmpeg                         # Arch Linux
 
-# Install yt-dlp
+# Install latest version of yt-dlp
 sudo wget https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp -O /usr/local/bin/yt-dlp
 sudo chmod a+rx /usr/local/bin/yt-dlp
 ```
@@ -72,16 +79,17 @@ g++ -O3 main.cpp -o youtube-downloader
 
 2. **Enter link and select format**:
    ```text
-   ====================================
-      YouTube Downloader (MP3 / MP4)   
-   ====================================
+   ================================================
+      YouTube (MP3 / MP4) & Instagram Downloader   
+   ================================================
 
-   Paste the YouTube link here: https://www.youtube.com/watch?v=dQw4w9WgXcQ
+   Paste the Paste the YouTube/Instagram link here: https://www.youtube.com/watch?v=dQw4w9WgXcQ
 
    Select Download Format:
-   1. MP3 (Audio Only)
-   2. MP4 (Video)
-   Enter choice (1 or 2): 2
+   1. YouTube MP3 (Audio Only)
+   2. YouTube MP4 (Video)
+   3. Instagram Reel (MP4)
+   Enter choice (1 or 2 or 3): 2
    ```
 
 3. **Output**:

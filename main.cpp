@@ -8,11 +8,11 @@ int main() {
     string url;
     int choice = 0;
 
-    cout << "====================================\n";
-    cout << "   YouTube Downloader (MP3 / MP4)   \n";
-    cout << "====================================\n\n";
+    cout << "================================================\n";
+    cout << "   YouTube (MP3 / MP4) & Instagram Downloader\n";
+    cout << "================================================\n\n";
 
-    cout << "Paste the YouTube link here: ";
+    cout << "Paste the YouTube/Instagram link here: ";
     getline(cin, url);
 
     if (url.empty()) {
@@ -21,9 +21,10 @@ int main() {
     }
 
     cout << "\nSelect Download Format:\n";
-    cout << "1. MP3 (Audio Only)\n";
-    cout << "2. MP4 (Video)\n";
-    cout << "Enter choice (1 or 2): ";
+    cout << "1. YouTube MP3 (Audio Only)\n";
+    cout << "2. YouTube MP4 (Video)\n";
+    cout << "3. Instagram Reel (MP4)\n";
+    cout << "Enter choice (1, 2, or 3): ";
     cin >> choice;
     cin.ignore();
 
@@ -40,7 +41,13 @@ int main() {
     } else if (choice == 2) {
         command = ytdlp + " -f \"bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best\" \"" + url + "\"";
         cout << "\nDownloading MP4 Video...\n";
-    } else {
+    } else if(choice == 3){
+        command = ytdlp + " -f \"bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best\" "
+                          "-o \"ig_%(uploader)s_%(id)s.%(ext)s\" \"" + url + "\"";
+        cout << "\nDownloading Instagram Reel...\n";
+    }
+
+    else {
         cout << "Invalid choice. Exiting...\n";
         return 1;
     }
